@@ -54,21 +54,11 @@ exports.create = asyncHandler(async (req, res) => {
   success(res, rows[0], 'Pengguna ditambahkan', 201);
 });
 
-// REQ-USR-3
+// REQ-USR-3: Admin dapat mengubah data akun, termasuk role
 exports.update = asyncHandler(async (req, res) => {
   const id = parseId(req.params.id);
   const { errors, value } = validateUserUpdate(req.body);
   if (errors.length) throw new AppError(400, 'Validasi gagal', errors);
-
-  const current = await pool.query('SELECT role FROM users WHERE user_id = $1', [id]);
-  if (!current.rowCount) throw new AppError(404, 'Pengguna tidak ditemukan');
-
-  // Pengaman agar tidak ada Admin yang tanpa sengaja menurunkan rolenya sendiri dan terkunci.
-  if (id === req.user.user_id && value.role !== current.rows[0].role) {
-    throw new AppError(400, 'Tidak dapat mengubah role akun sendiri', [
-      { field: 'role', message: 'Tidak dapat mengubah role akun sendiri' },
-    ]);
-  }
   await assertEmailFree(value.email, id);
 
   const params = [value.nama, value.email, value.role];
@@ -83,6 +73,7 @@ exports.update = asyncHandler(async (req, res) => {
       WHERE user_id = $${params.length} RETURNING ${PUBLIC_COLUMNS}`,
     params
   );
+  if (!rows.length) throw new AppError(404, 'Pengguna tidak ditemukan');
   success(res, rows[0], 'Pengguna diperbarui');
 });
 
