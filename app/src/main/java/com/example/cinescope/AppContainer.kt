@@ -9,7 +9,6 @@ import com.example.cinescope.data.repository.MovieRepository
 import com.example.cinescope.data.repository.ReviewRepository
 import com.example.cinescope.data.repository.WatchlistRepository
 
-/** Wadah dependensi sederhana (tanpa library DI). */
 class AppContainer(context: Context) {
     val tokenStore = TokenStore(context)
     val api: ApiService = NetworkModule.createApiService(tokenStore)
