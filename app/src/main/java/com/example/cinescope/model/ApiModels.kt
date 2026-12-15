@@ -1,17 +1,21 @@
 package com.example.cinescope.model
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
 /* ---------- Pembungkus respons backend ---------- */
 
+@Serializable
 data class ApiResponse<T>(
     val success: Boolean = false,
     val message: String? = null,
     val data: T? = null
 )
 
+@Serializable
 data class FieldError(val field: String? = null, val message: String? = null)
 
+@Serializable
 data class ErrorBody(
     val success: Boolean = false,
     val message: String? = null,
@@ -19,12 +23,14 @@ data class ErrorBody(
     val code: String? = null
 )
 
+@Serializable
 data class HealthData(val status: String = "")
 
 /* ---------- Auth & Pengguna ---------- */
 
+@Serializable
 data class User(
-    @SerializedName("user_id") val userId: Int = 0,
+    @SerialName("user_id") val userId: Int = 0,
     val nama: String = "",
     val email: String = "",
     val role: String = "User"
@@ -32,10 +38,15 @@ data class User(
     val isAdmin: Boolean get() = role == "Admin"
 }
 
+@Serializable
 data class RegisterRequest(val nama: String, val email: String, val password: String)
+@Serializable
 data class LoginRequest(val email: String, val password: String)
+@Serializable
 data class RefreshRequest(val refreshToken: String)
+@Serializable
 data class RefreshData(val accessToken: String = "")
+@Serializable
 data class LoginData(
     val accessToken: String = "",
     val refreshToken: String = "",
@@ -43,6 +54,7 @@ data class LoginData(
 )
 
 /** POST /users (password wajib) dan PUT /users/{id} (password opsional). */
+@Serializable
 data class UserRequest(
     val nama: String,
     val email: String,
@@ -52,24 +64,28 @@ data class UserRequest(
 
 /* ---------- Genre & Film ---------- */
 
+@Serializable
 data class Genre(
-    @SerializedName("genre_id") val genreId: Int = 0,
+    @SerialName("genre_id") val genreId: Int = 0,
     val nama: String = ""
 )
 
+@Serializable
 data class GenreRequest(val nama: String)
 
+@Serializable
 data class Movie(
-    @SerializedName("movie_id") val movieId: Int = 0,
+    @SerialName("movie_id") val movieId: Int = 0,
     val judul: String = "",
     val sinopsis: String? = null, // hanya ada pada detail film
-    @SerializedName("tahun_rilis") val tahunRilis: Int = 0,
+    @SerialName("tahun_rilis") val tahunRilis: Int = 0,
     val rating: Double = 0.0,
-    @SerializedName("poster_url") val posterUrl: String = "",
-    @SerializedName("genre_id") val genreId: Int = 0,
-    @SerializedName("genre_nama") val genreNama: String? = null
+    @SerialName("poster_url") val posterUrl: String = "",
+    @SerialName("genre_id") val genreId: Int = 0,
+    @SerialName("genre_nama") val genreNama: String? = null
 )
 
+@Serializable
 data class MoviePage(
     val items: List<Movie> = emptyList(),
     val page: Int = 1,
@@ -77,37 +93,41 @@ data class MoviePage(
     val total: Int = 0
 )
 
+@Serializable
 data class MovieRequest(
     val judul: String,
     val sinopsis: String,
-    @SerializedName("tahun_rilis") val tahunRilis: Int,
+    @SerialName("tahun_rilis") val tahunRilis: Int,
     val rating: Double,
-    @SerializedName("poster_url") val posterUrl: String,
-    @SerializedName("genre_id") val genreId: Int
+    @SerialName("poster_url") val posterUrl: String,
+    @SerialName("genre_id") val genreId: Int
 )
 
 /* ---------- TMDB (khusus Admin) ---------- */
 
+@Serializable
 data class TmdbCandidate(
-    @SerializedName("tmdb_id") val tmdbId: Int = 0,
+    @SerialName("tmdb_id") val tmdbId: Int = 0,
     val judul: String = "",
     val sinopsis: String = "",
-    @SerializedName("tahun_rilis") val tahunRilis: Int? = null,
+    @SerialName("tahun_rilis") val tahunRilis: Int? = null,
     val rating: Double = 0.0,
-    @SerializedName("poster_url") val posterUrl: String? = null,
-    @SerializedName("genre_names") val genreNames: List<String> = emptyList()
+    @SerialName("poster_url") val posterUrl: String? = null,
+    @SerialName("genre_names") val genreNames: List<String> = emptyList()
 )
 
+@Serializable
 data class TmdbPage(
     val items: List<TmdbCandidate> = emptyList(),
     val page: Int = 1,
-    @SerializedName("total_pages") val totalPages: Int = 0,
-    @SerializedName("total_results") val totalResults: Int = 0
+    @SerialName("total_pages") val totalPages: Int = 0,
+    @SerialName("total_results") val totalResults: Int = 0
 )
 
+@Serializable
 data class TmdbImportRequest(
-    @SerializedName("tmdb_id") val tmdbId: Int,
-    @SerializedName("genre_id") val genreId: Int? = null
+    @SerialName("tmdb_id") val tmdbId: Int,
+    @SerialName("genre_id") val genreId: Int? = null
 )
 
 /* ---------- Watchlist ---------- */
@@ -117,32 +137,37 @@ object WatchlistStatus {
     const val WATCHED = "Sudah ditonton"
 }
 
+@Serializable
 data class WatchlistItem(
-    @SerializedName("watchlist_id") val watchlistId: Int = 0,
-    @SerializedName("movie_id") val movieId: Int = 0,
+    @SerialName("watchlist_id") val watchlistId: Int = 0,
+    @SerialName("movie_id") val movieId: Int = 0,
     val judul: String = "",
-    @SerializedName("poster_url") val posterUrl: String = "",
-    @SerializedName("tahun_rilis") val tahunRilis: Int = 0,
+    @SerialName("poster_url") val posterUrl: String = "",
+    @SerialName("tahun_rilis") val tahunRilis: Int = 0,
     val rating: Double = 0.0,
     val status: String = WatchlistStatus.WANT,
     val catatan: String? = null
 )
 
-data class WatchlistAddRequest(@SerializedName("movie_id") val movieId: Int)
+@Serializable
+data class WatchlistAddRequest(@SerialName("movie_id") val movieId: Int)
 
 /** Field yang null tidak dikirim. Kirim catatan = "" untuk mengosongkan catatan. */
+@Serializable
 data class WatchlistUpdateRequest(val status: String? = null, val catatan: String? = null)
 
 /* ---------- Ulasan ---------- */
 
+@Serializable
 data class Review(
-    @SerializedName("review_id") val reviewId: Int = 0,
-    @SerializedName("user_id") val userId: Int = 0,
+    @SerialName("review_id") val reviewId: Int = 0,
+    @SerialName("user_id") val userId: Int = 0,
     val nama: String = "",
-    @SerializedName("movie_id") val movieId: Int = 0,
+    @SerialName("movie_id") val movieId: Int = 0,
     val isi: String = "",
     val rating: Int = 0,
     val tanggal: String = ""
 )
 
+@Serializable
 data class ReviewRequest(val isi: String, val rating: Int)
