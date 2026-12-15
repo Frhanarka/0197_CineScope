@@ -12,6 +12,7 @@ object Routes {
     const val HOME = "home"
     const val WATCHLIST = "watchlist"
     const val PROFILE = "profile"
+    const val EXPORTED_FILES = "exported_files"
 
     const val DETAIL = "detail/{movieId}"
     fun detail(movieId: Int) = "detail/$movieId"
