@@ -2,8 +2,8 @@ package com.example.cinescope.data.remote
 
 import com.example.cinescope.model.ApiResponse
 import com.example.cinescope.model.ErrorBody
-import com.google.gson.Gson
-import com.google.gson.JsonParseException
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.JsonElement
 import retrofit2.Response
 import java.io.IOException
 
@@ -21,9 +21,8 @@ sealed class ApiResult<out T> {
     ) : ApiResult<Nothing>()
 }
 
-private val gson = Gson()
-
 private const val NETWORK_MESSAGE = "Tidak dapat terhubung ke server. Periksa koneksi internet Anda."
+private const val FORMAT_MESSAGE = "Format respons server tidak dikenali"
 
 /** Untuk endpoint yang mengembalikan data (login, daftar film, dll). */
 suspend fun <T> safeApiCall(call: suspend () -> Response<ApiResponse<T>>): ApiResult<T> =
@@ -40,12 +39,12 @@ suspend fun <T> safeApiCall(call: suspend () -> Response<ApiResponse<T>>): ApiRe
         }
     } catch (e: IOException) {
         ApiResult.Error(NETWORK_MESSAGE, isNetworkError = true)
-    } catch (e: JsonParseException) {
-        ApiResult.Error("Format respons server tidak dikenali")
+    } catch (e: SerializationException) {
+        ApiResult.Error(FORMAT_MESSAGE)
     }
 
 /** Untuk endpoint tanpa data (logout, hapus). */
-suspend fun safeApiCallUnit(call: suspend () -> Response<ApiResponse<Any?>>): ApiResult<Unit> =
+suspend fun safeApiCallUnit(call: suspend () -> Response<ApiResponse<JsonElement>>): ApiResult<Unit> =
     try {
         val response = call()
         if (response.isSuccessful) {
@@ -55,8 +54,8 @@ suspend fun safeApiCallUnit(call: suspend () -> Response<ApiResponse<Any?>>): Ap
         }
     } catch (e: IOException) {
         ApiResult.Error(NETWORK_MESSAGE, isNetworkError = true)
-    } catch (e: JsonParseException) {
-        ApiResult.Error("Format respons server tidak dikenali")
+    } catch (e: SerializationException) {
+        ApiResult.Error(FORMAT_MESSAGE)
     }
 
 private fun parseError(response: Response<*>): ApiResult.Error {
@@ -66,8 +65,8 @@ private fun parseError(response: Response<*>): ApiResult.Error {
         null
     }
     val parsed: ErrorBody? = try {
-        if (raw.isNullOrBlank()) null else gson.fromJson(raw, ErrorBody::class.java)
-    } catch (e: JsonParseException) {
+        if (raw.isNullOrBlank()) null else AppJson.decodeFromString(ErrorBody.serializer(), raw)
+    } catch (e: SerializationException) {
         null
     }
 
