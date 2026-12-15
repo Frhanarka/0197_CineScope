@@ -27,6 +27,7 @@ import com.example.cinescope.ui.screens.auth.LoginScreen
 import com.example.cinescope.ui.screens.auth.RegisterScreen
 import com.example.cinescope.ui.screens.detail.MovieDetailScreen
 import com.example.cinescope.ui.screens.home.HomeScreen
+import com.example.cinescope.ui.screens.profile.ExportedFilesScreen
 import com.example.cinescope.ui.screens.profile.ProfileScreen
 import com.example.cinescope.ui.screens.watchlist.WatchlistScreen
 
@@ -134,7 +135,18 @@ private fun CineScopeNav(container: AppContainer, loggedIn: Boolean) {
                     onMovieClick = { movieId -> navController.navigate(Routes.detail(movieId)) }
                 )
             }
-            composable(Routes.PROFILE) { ProfileScreen(factory = factory) }
+            composable(Routes.PROFILE) {
+                ProfileScreen(
+                    factory = factory,
+                    onOpenExportedFiles = { navController.navigate(Routes.EXPORTED_FILES) }
+                )
+            }
+            composable(Routes.EXPORTED_FILES) {
+                ExportedFilesScreen(
+                    factory = factory,
+                    onBack = { navController.popBackStack() }
+                )
+            }
             composable(
                 route = Routes.DETAIL,
                 arguments = listOf(navArgument("movieId") { type = NavType.IntType })
