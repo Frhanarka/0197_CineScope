@@ -2,10 +2,11 @@ package com.example.cinescope.data.remote
 
 import com.example.cinescope.BuildConfig
 import com.example.cinescope.data.local.TokenStore
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
+import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import java.util.concurrent.TimeUnit
 
 object NetworkModule {
@@ -13,11 +14,13 @@ object NetworkModule {
     // Server gratis di cloud bisa butuh sekitar satu menit untuk "bangun" pada request pertama.
     private const val TIMEOUT_SECONDS = 60L
 
+    private val jsonMediaType = "application/json".toMediaType()
+
     fun createApiService(tokenStore: TokenStore): ApiService {
         val refreshApi = Retrofit.Builder()
             .baseUrl(BuildConfig.BASE_URL)
             .client(baseClient().build())
-            .addConverterFactory(GsonConverterFactory.create())
+            .addConverterFactory(AppJson.asConverterFactory(jsonMediaType))
             .build()
             .create(RefreshApi::class.java)
 
@@ -40,7 +43,7 @@ object NetworkModule {
         return Retrofit.Builder()
             .baseUrl(BuildConfig.BASE_URL)
             .client(client)
-            .addConverterFactory(GsonConverterFactory.create())
+            .addConverterFactory(AppJson.asConverterFactory(jsonMediaType))
             .build()
             .create(ApiService::class.java)
     }
