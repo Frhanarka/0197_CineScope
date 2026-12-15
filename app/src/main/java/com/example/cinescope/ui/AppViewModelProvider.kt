@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.cinescope.AppContainer
+import com.example.cinescope.viewmodel.ExportedFilesViewModel
 import com.example.cinescope.viewmodel.HomeViewModel
 import com.example.cinescope.viewmodel.LoginViewModel
 import com.example.cinescope.viewmodel.MovieDetailViewModel
@@ -17,7 +18,16 @@ object AppViewModelProvider {
     fun factory(container: AppContainer): ViewModelProvider.Factory = viewModelFactory {
         initializer { LoginViewModel(container.authRepository) }
         initializer { RegisterViewModel(container.authRepository) }
-        initializer { ProfileViewModel(container.authRepository, container.tokenStore) }
+        initializer {
+            ProfileViewModel(
+                authRepository = container.authRepository,
+                tokenStore = container.tokenStore,
+                watchlistRepository = container.watchlistRepository,
+                photoStorage = container.photoStorage,
+                fileStorage = container.fileStorage
+            )
+        }
+        initializer { ExportedFilesViewModel(container.fileStorage) }
         initializer { HomeViewModel(container.movieRepository) }
         initializer { WatchlistViewModel(container.watchlistRepository) }
     }
