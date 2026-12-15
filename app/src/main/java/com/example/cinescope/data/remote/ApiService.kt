@@ -19,6 +19,7 @@ import com.example.cinescope.model.UserRequest
 import com.example.cinescope.model.WatchlistAddRequest
 import com.example.cinescope.model.WatchlistItem
 import com.example.cinescope.model.WatchlistUpdateRequest
+import kotlinx.serialization.json.JsonElement
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
@@ -42,7 +43,7 @@ interface ApiService {
     suspend fun login(@Body body: LoginRequest): Response<ApiResponse<LoginData>>
 
     @POST("auth/logout")
-    suspend fun logout(): Response<ApiResponse<Any?>>
+    suspend fun logout(): Response<ApiResponse<JsonElement>>
 
     /* ---- Pengguna ---- */
     @GET("users/me")
@@ -58,7 +59,7 @@ interface ApiService {
     suspend fun updateUser(@Path("id") id: Int, @Body body: UserRequest): Response<ApiResponse<User>>
 
     @DELETE("users/{id}")
-    suspend fun deleteUser(@Path("id") id: Int): Response<ApiResponse<Any?>>
+    suspend fun deleteUser(@Path("id") id: Int): Response<ApiResponse<JsonElement>>
 
     /* ---- Genre ---- */
     @GET("genres")
@@ -71,7 +72,7 @@ interface ApiService {
     suspend fun updateGenre(@Path("id") id: Int, @Body body: GenreRequest): Response<ApiResponse<Genre>>
 
     @DELETE("genres/{id}")
-    suspend fun deleteGenre(@Path("id") id: Int): Response<ApiResponse<Any?>>
+    suspend fun deleteGenre(@Path("id") id: Int): Response<ApiResponse<JsonElement>>
 
     /* ---- Film (daftar selalu urut rating tertinggi) ---- */
     @GET("movies")
@@ -92,7 +93,7 @@ interface ApiService {
     suspend fun updateMovie(@Path("id") id: Int, @Body body: MovieRequest): Response<ApiResponse<Movie>>
 
     @DELETE("movies/{id}")
-    suspend fun deleteMovie(@Path("id") id: Int): Response<ApiResponse<Any?>>
+    suspend fun deleteMovie(@Path("id") id: Int): Response<ApiResponse<JsonElement>>
 
     /* ---- TMDB (khusus Admin) ---- */
     @GET("tmdb/search")
@@ -121,7 +122,7 @@ interface ApiService {
     ): Response<ApiResponse<WatchlistItem>>
 
     @DELETE("watchlist/{id}")
-    suspend fun deleteWatchlist(@Path("id") id: Int): Response<ApiResponse<Any?>>
+    suspend fun deleteWatchlist(@Path("id") id: Int): Response<ApiResponse<JsonElement>>
 
     /* ---- Ulasan ---- */
     @GET("movies/{movieId}/reviews")
@@ -140,5 +141,5 @@ interface ApiService {
     suspend fun updateReview(@Path("id") id: Int, @Body body: ReviewRequest): Response<ApiResponse<Review>>
 
     @DELETE("reviews/{id}")
-    suspend fun deleteReview(@Path("id") id: Int): Response<ApiResponse<Any?>>
+    suspend fun deleteReview(@Path("id") id: Int): Response<ApiResponse<JsonElement>>
 }
