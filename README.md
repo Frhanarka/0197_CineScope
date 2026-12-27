@@ -24,3 +24,9 @@ Pada bagian Android, proses pengembangan sudah sampai pada tahap:
 -bottom navigation
 -halaman beranda
 -halaman detail film.
+
+15 Desember 2026:
+pada bagian Android, Proses Pengembangan sudah sampai pada tahap:
+-pemasangan foto profil dari galeri disimpan di penyimpanan internal 
+-fitur opsi ekspor watchlist ke .json atau .txt dengan CreateDocument
+-membuka kembali file dari penyimpanan internal
