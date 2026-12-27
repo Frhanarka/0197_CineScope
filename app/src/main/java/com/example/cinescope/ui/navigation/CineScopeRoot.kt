@@ -23,6 +23,11 @@ import androidx.navigation.navArgument
 import com.example.cinescope.AppContainer
 import com.example.cinescope.ui.AppViewModelProvider
 import com.example.cinescope.ui.components.CenteredLoading
+import com.example.cinescope.ui.screens.admin.AdminGenresScreen
+import com.example.cinescope.ui.screens.admin.AdminMoviesScreen
+import com.example.cinescope.ui.screens.admin.AdminOnly
+import com.example.cinescope.ui.screens.admin.AdminUsersScreen
+import com.example.cinescope.ui.screens.admin.TmdbImportScreen
 import com.example.cinescope.ui.screens.auth.LoginScreen
 import com.example.cinescope.ui.screens.auth.RegisterScreen
 import com.example.cinescope.ui.screens.detail.MovieDetailScreen
@@ -50,6 +55,9 @@ private fun CineScopeNav(container: AppContainer, loggedIn: Boolean) {
     val factory = remember(container) { AppViewModelProvider.factory(container) }
     // Tujuan awal ditentukan sekali saat aplikasi dibuka.
     val startDestination = remember { if (loggedIn) Routes.HOME else Routes.LOGIN }
+
+    // Pengguna yang login: dipakai untuk membatasi menu Admin di UI (server tetap memeriksa peran).
+    val currentUser by container.tokenStore.user.collectAsStateWithLifecycle(initialValue = null)
 
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
@@ -138,7 +146,10 @@ private fun CineScopeNav(container: AppContainer, loggedIn: Boolean) {
             composable(Routes.PROFILE) {
                 ProfileScreen(
                     factory = factory,
-                    onOpenExportedFiles = { navController.navigate(Routes.EXPORTED_FILES) }
+                    onOpenExportedFiles = { navController.navigate(Routes.EXPORTED_FILES) },
+                    onOpenAdminMovies = { navController.navigate(Routes.ADMIN_MOVIES) },
+                    onOpenAdminGenres = { navController.navigate(Routes.ADMIN_GENRES) },
+                    onOpenAdminUsers = { navController.navigate(Routes.ADMIN_USERS) }
                 )
             }
             composable(Routes.EXPORTED_FILES) {
@@ -146,6 +157,30 @@ private fun CineScopeNav(container: AppContainer, loggedIn: Boolean) {
                     factory = factory,
                     onBack = { navController.popBackStack() }
                 )
+            }
+            composable(Routes.ADMIN_MOVIES) {
+                AdminOnly(currentUser, onBack = { navController.popBackStack() }) {
+                    AdminMoviesScreen(
+                        factory = factory,
+                        onBack = { navController.popBackStack() },
+                        onOpenTmdbImport = { navController.navigate(Routes.ADMIN_TMDB) }
+                    )
+                }
+            }
+            composable(Routes.ADMIN_TMDB) {
+                AdminOnly(currentUser, onBack = { navController.popBackStack() }) {
+                    TmdbImportScreen(factory = factory, onBack = { navController.popBackStack() })
+                }
+            }
+            composable(Routes.ADMIN_GENRES) {
+                AdminOnly(currentUser, onBack = { navController.popBackStack() }) {
+                    AdminGenresScreen(factory = factory, onBack = { navController.popBackStack() })
+                }
+            }
+            composable(Routes.ADMIN_USERS) {
+                AdminOnly(currentUser, onBack = { navController.popBackStack() }) {
+                    AdminUsersScreen(factory = factory, onBack = { navController.popBackStack() })
+                }
             }
             composable(
                 route = Routes.DETAIL,
