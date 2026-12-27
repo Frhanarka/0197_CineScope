@@ -60,7 +60,10 @@ import java.io.File
 @Composable
 fun ProfileScreen(
     factory: ViewModelProvider.Factory,
-    onOpenExportedFiles: () -> Unit
+    onOpenExportedFiles: () -> Unit,
+    onOpenAdminMovies: () -> Unit,
+    onOpenAdminGenres: () -> Unit,
+    onOpenAdminUsers: () -> Unit
 ) {
     val viewModel: ProfileViewModel = viewModel(factory = factory)
     val user by viewModel.user.collectAsStateWithLifecycle()
@@ -162,6 +165,22 @@ fun ProfileScreen(
             Spacer(Modifier.height(8.dp))
             OutlinedButton(onClick = onOpenExportedFiles, modifier = Modifier.fillMaxWidth()) {
                 Text("Buka File Ekspor")
+            }
+
+            // Menu Admin hanya tampil untuk Admin (SRS: Kelola Film, Genre, dan Pengguna).
+            if (user?.isAdmin == true) {
+                Spacer(Modifier.height(24.dp))
+                Text(
+                    "Menu Admin",
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(Modifier.height(8.dp))
+                Button(onClick = onOpenAdminMovies, modifier = Modifier.fillMaxWidth()) { Text("Kelola Film") }
+                Spacer(Modifier.height(8.dp))
+                Button(onClick = onOpenAdminGenres, modifier = Modifier.fillMaxWidth()) { Text("Kelola Genre") }
+                Spacer(Modifier.height(8.dp))
+                Button(onClick = onOpenAdminUsers, modifier = Modifier.fillMaxWidth()) { Text("Kelola Pengguna") }
             }
 
             Spacer(Modifier.height(24.dp))
