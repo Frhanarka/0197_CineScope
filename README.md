@@ -30,3 +30,13 @@ pada bagian Android, Proses Pengembangan sudah sampai pada tahap:
 -pemasangan foto profil dari galeri disimpan di penyimpanan internal 
 -fitur opsi ekspor watchlist ke .json atau .txt dengan CreateDocument
 -membuka kembali file dari penyimpanan internal
+
+27 Desember 2026:
+pada bagian android, Proses Pengembangan sudah sampai pada tahap penyelesaian akhir, yaitu:
+  - Menu Admin (Kelola Film, Genre, Pengguna) hanya tampil untuk role Admin di tab Profil. Route-nya juga dijaga di navigasi, sedangkan server tetap memeriksa role di setiap request.
+  - Kelola Genre: tambah, lihat, ubah, hapus dengan dialog konfirmasi, dan cari. Nama kembar ditampilkan di bawah kolom, dan genre yang masih dipakai film ditolak server dengan pesan jelas.
+  - Kelola Pengguna: tambah, lihat, ubah (termasuk role), hapus dengan konfirmasi, dan cari nama atau email. Password wajib saat tambah dan opsional saat ubah. Admin tidak dapat menghapus akunnya sendiri. Perubahan pada akun sendiri langsung memperbarui sesi di perangkat.
+  - Kelola Film: daftar dengan poster, cari, dan halaman berikutnya otomatis. Form tambah dan ubah manual punya validasi per kolom (judul, sinopsis, tahun, rating, URL poster, genre). Film kembar (judul dan tahun sama) ditolak, dan hapus memakai konfirmasi.
+  - Impor film dari TMDB lewat backend: film populer atau hasil pencarian, genre dicocokkan otomatis, dengan dialog pilih genre manual jika tidak cocok. Film yang sudah ada ditandai.
+  - Arsitektur: 4 ViewModel baru berbasis StateFlow (AdminGenres, AdminUsers, AdminMovies, TmdbImport), 3 repository baru (Genre, User, Tmdb) dan MovieRepository diperluas, serta validasi form di `Validators`.
+  - Dengan ini kelima fitur CRUDS wajib (Film, Genre, Pengguna, Watchlist, Ulasan) sudah lengkap di aplikasi.
