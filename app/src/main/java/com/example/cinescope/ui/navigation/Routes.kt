@@ -14,6 +14,12 @@ object Routes {
     const val PROFILE = "profile"
     const val EXPORTED_FILES = "exported_files"
 
+    // Menu Admin (hanya dapat dibuka oleh Admin)
+    const val ADMIN_MOVIES = "admin/movies"
+    const val ADMIN_TMDB = "admin/movies/tmdb"
+    const val ADMIN_GENRES = "admin/genres"
+    const val ADMIN_USERS = "admin/users"
+
     const val DETAIL = "detail/{movieId}"
     fun detail(movieId: Int) = "detail/$movieId"
 }
