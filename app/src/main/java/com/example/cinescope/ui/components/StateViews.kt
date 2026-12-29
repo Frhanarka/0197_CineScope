@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 /** Indikator loading di tengah area (SRS: indikator loading saat menunggu data). */
 @Composable
@@ -27,7 +28,12 @@ fun CenteredLoading(modifier: Modifier = Modifier) {
 
 /** Pesan error dengan tombol muat ulang, dipakai saat koneksi atau server bermasalah. */
 @Composable
-fun ErrorState(message: String, onRetry: () -> Unit, modifier: Modifier = Modifier) {
+fun ErrorState(
+    message: String,
+    onRetry: () -> Unit,
+    modifier: Modifier = Modifier,
+    emoji: String = "😕"
+) {
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -35,6 +41,8 @@ fun ErrorState(message: String, onRetry: () -> Unit, modifier: Modifier = Modifi
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        Text(emoji, fontSize = 48.sp)
+        Spacer(Modifier.height(12.dp))
         Text(
             message,
             style = MaterialTheme.typography.bodyLarge,
@@ -45,9 +53,18 @@ fun ErrorState(message: String, onRetry: () -> Unit, modifier: Modifier = Modifi
     }
 }
 
+/** Tampilan kosong yang ramah; teks pesan tidak diubah agar tetap sesuai SRS. */
 @Composable
-fun EmptyState(message: String, modifier: Modifier = Modifier) {
-    Box(modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+fun EmptyState(message: String, modifier: Modifier = Modifier, emoji: String = "🍿") {
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(24.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(emoji, fontSize = 48.sp)
+        Spacer(Modifier.height(12.dp))
         Text(
             message,
             style = MaterialTheme.typography.bodyLarge,
