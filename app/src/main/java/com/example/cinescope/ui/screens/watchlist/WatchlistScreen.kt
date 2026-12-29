@@ -229,15 +229,15 @@ private fun StatusPill(status: String) {
     val watched = status == WatchlistStatus.WATCHED
     Surface(
         shape = RoundedCornerShape(50),
-        color = if (watched) MaterialTheme.colorScheme.secondaryContainer
-        else MaterialTheme.colorScheme.primaryContainer
+        color = if (watched) MaterialTheme.colorScheme.tertiaryContainer
+        else MaterialTheme.colorScheme.secondaryContainer
     ) {
         Text(
             status,
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
             style = MaterialTheme.typography.labelMedium,
-            color = if (watched) MaterialTheme.colorScheme.onSecondaryContainer
-            else MaterialTheme.colorScheme.onPrimaryContainer
+            color = if (watched) MaterialTheme.colorScheme.onTertiaryContainer
+            else MaterialTheme.colorScheme.onSecondaryContainer
         )
     }
 }
