@@ -32,7 +32,7 @@ object AppViewModelProvider {
             )
         }
         initializer { ExportedFilesViewModel(container.fileStorage) }
-        initializer { HomeViewModel(container.movieRepository) }
+        initializer { HomeViewModel(container.movieRepository, container.tokenStore) }
         initializer { WatchlistViewModel(container.watchlistRepository) }
 
         // Menu Admin
