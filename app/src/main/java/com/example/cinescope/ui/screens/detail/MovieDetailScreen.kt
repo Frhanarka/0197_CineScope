@@ -1,5 +1,10 @@
 package com.example.cinescope.ui.screens.detail
 
+import com.example.cinescope.ui.components.RatingBadge
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.shadow
+import androidx.compose.material3.Surface
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -56,6 +61,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
+import com.example.cinescope.ui.components.cineTopBarColors
 import com.example.cinescope.model.Movie
 import com.example.cinescope.model.Review
 import com.example.cinescope.ui.components.CenteredLoading
@@ -103,6 +109,7 @@ fun MovieDetailScreen(
     Scaffold(
         topBar = {
             TopAppBar(
+                colors = cineTopBarColors(),
                 title = { Text("Detail Film") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
@@ -275,32 +282,45 @@ private fun MovieInfo(movie: Movie) {
                 modifier = Modifier
                     .width(200.dp)
                     .aspectRatio(2f / 3f)
-                    .clip(RoundedCornerShape(12.dp))
+                    .shadow(10.dp, RoundedCornerShape(24.dp))
+                    .clip(RoundedCornerShape(24.dp))
                     .background(MaterialTheme.colorScheme.surfaceVariant)
             )
         }
         Spacer(Modifier.height(16.dp))
         Text(
             movie.judul,
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Bold
+            style = MaterialTheme.typography.headlineSmall
         )
-        Spacer(Modifier.height(4.dp))
-        Text(
-            movie.genreNama ?: "-",
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.primary
-        )
-        Spacer(Modifier.height(4.dp))
-        Text(
-            "Tahun rilis: ${movie.tahunRilis}   •   Rating: ★ ${formatRating(movie.rating)}",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Spacer(Modifier.height(12.dp))
-        Text("Sinopsis", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Spacer(Modifier.height(8.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            InfoPill(
+                text = movie.genreNama ?: "-",
+                container = MaterialTheme.colorScheme.primaryContainer,
+                content = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+            InfoPill(
+                text = "${movie.tahunRilis}",
+                container = MaterialTheme.colorScheme.surfaceVariant,
+                content = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            RatingBadge(rating = movie.rating)
+        }
+        Spacer(Modifier.height(16.dp))
+        Text("Sinopsis", style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(4.dp))
         Text(movie.sinopsis ?: "-", style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+@Composable
+private fun InfoPill(text: String, container: Color, content: Color) {
+    Surface(shape = RoundedCornerShape(50), color = container, contentColor = content) {
+        Text(
+            text,
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
+            style = MaterialTheme.typography.labelMedium
+        )
     }
 }
 
@@ -381,18 +401,39 @@ private fun ReviewItem(
         Column(Modifier.padding(12.dp)) {
             Row(
                 Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column(Modifier.weight(1f)) {
-                    Text(review.nama, fontWeight = FontWeight.SemiBold)
+                // Avatar berisi huruf pertama nama penulis.
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primaryContainer),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        review.nama.firstOrNull()?.uppercase() ?: "?",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                }
+                Column(
+                    Modifier
+                        .weight(1f)
+                        .padding(horizontal = 10.dp)
+                ) {
+                    Text(review.nama, style = MaterialTheme.typography.titleSmall)
                     Text(
                         formatTanggal(review.tanggal),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-                Text("★ ${review.rating}/5", color = MaterialTheme.colorScheme.secondary)
+                Text(
+                    "★ ${review.rating}/5",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.secondary
+                )
                 if (canEdit) {
                     IconButton(onClick = onEdit) {
                         Icon(Icons.Filled.Edit, contentDescription = "Ubah ulasan")
@@ -404,7 +445,7 @@ private fun ReviewItem(
                     }
                 }
             }
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(8.dp))
             Text(review.isi, style = MaterialTheme.typography.bodyMedium)
         }
     }
