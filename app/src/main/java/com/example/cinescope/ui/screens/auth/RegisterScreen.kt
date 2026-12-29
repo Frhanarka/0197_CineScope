@@ -29,6 +29,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.cinescope.ui.components.AuthColumn
+import com.example.cinescope.ui.components.BrandHeader
 import com.example.cinescope.ui.components.FormTextField
 import com.example.cinescope.ui.components.PasswordField
 import com.example.cinescope.viewmodel.RegisterViewModel
@@ -64,17 +65,7 @@ fun RegisterScreen(
 
     Scaffold(snackbarHost = { SnackbarHost(snackbarHostState) }) { padding ->
         AuthColumn(padding) {
-            Text(
-                "Buat Akun",
-                style = MaterialTheme.typography.headlineLarge,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary
-            )
-            Text(
-                "Daftar untuk menyimpan watchlist dan menulis ulasan",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+            BrandHeader("Buat Akun", "Gabung dulu, biar watchlist dan ulasanmu tersimpan", emoji = "🍿")
             Spacer(Modifier.height(32.dp))
 
             FormTextField(
