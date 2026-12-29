@@ -4,6 +4,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -218,7 +219,9 @@ fun ProfileScreen(
 private fun ProfileAvatar(photoFile: File?, photoVersion: Long, name: String) {
     Box(
         modifier = Modifier
-            .size(112.dp)
+            .size(116.dp)
+            .border(4.dp, MaterialTheme.colorScheme.secondaryContainer, CircleShape)
+            .padding(4.dp)
             .clip(CircleShape)
             .background(MaterialTheme.colorScheme.primaryContainer),
         contentAlignment = Alignment.Center
