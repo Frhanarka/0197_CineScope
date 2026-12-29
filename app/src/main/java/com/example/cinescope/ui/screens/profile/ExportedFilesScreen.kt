@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.cinescope.ui.components.cineTopBarColors
 import com.example.cinescope.data.local.ExportedFileInfo
 import com.example.cinescope.model.WatchlistExport
 import com.example.cinescope.model.WatchlistExportItem
@@ -79,6 +80,7 @@ fun ExportedFilesScreen(
     Scaffold(
         topBar = {
             TopAppBar(
+                colors = cineTopBarColors(),
                 title = {
                     Text(
                         opened?.title ?: "File Ekspor",
