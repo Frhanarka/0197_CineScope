@@ -40,3 +40,14 @@ pada bagian android, Proses Pengembangan sudah sampai pada tahap penyelesaian ak
   - Impor film dari TMDB lewat backend: film populer atau hasil pencarian, genre dicocokkan otomatis, dengan dialog pilih genre manual jika tidak cocok. Film yang sudah ada ditandai.
   - Arsitektur: 4 ViewModel baru berbasis StateFlow (AdminGenres, AdminUsers, AdminMovies, TmdbImport), 3 repository baru (Genre, User, Tmdb) dan MovieRepository diperluas, serta validasi form di `Validators`.
   - Dengan ini kelima fitur CRUDS wajib (Film, Genre, Pengguna, Watchlist, Ulasan) sudah lengkap di aplikasi.
+
+29 Desember 2026:
+pada bagian android, proses penyempurnaan akhir melalui:
+  -Melakukan redesign tampilan antarmuka aplikasi CineScope agar terlihat lebih modern, menarik, dan konsisten.
+  -Memperbarui visualisasi halaman utama (Home) untuk meningkatkan kenyamanan pengguna dalam menjelajahi daftar film.
+  -Menyempurnakan tampilan komponen film, termasuk Movie Card, poster, rating, dan informasi film.
+  -Memperbarui tata letak dan tampilan halaman detail film.
+  -Menyempurnakan desain halaman Watchlist dan Review agar memiliki tampilan yang lebih rapi dan mudah dipahami.
+  -Melakukan penyesuaian warna, tipografi, spacing, ikon, serta elemen visual ant antarmuka.
+  -Menjaga konsistensi desain antarhalaman dan komponen aplikasi.
+  -Melakukan penyesuaian UI pada halaman pengguna dan administrasi tanpa mengubah fungsionalitas utama aplikasi.
