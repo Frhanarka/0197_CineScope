@@ -23,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import com.example.cinescope.ui.components.cineTopBarColors
 import com.example.cinescope.model.Genre
 import com.example.cinescope.model.User
 import com.example.cinescope.ui.components.CenteredLoading
@@ -36,6 +37,7 @@ fun AdminTopBar(
     actions: @Composable RowScope.() -> Unit = {}
 ) {
     TopAppBar(
+        colors = cineTopBarColors(),
         title = { Text(title) },
         navigationIcon = {
             IconButton(onClick = onBack) {
