@@ -21,6 +21,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -62,6 +63,11 @@ fun HomeScreen(
     var query by rememberSaveable { mutableStateOf("") }
     val snackbarHostState = remember { SnackbarHostState() }
     val focusManager = LocalFocusManager.current
+    // Chip genre terpilih berwarna oranye penuh agar jelas mana yang aktif.
+    val chipColors = FilterChipDefaults.filterChipColors(
+        selectedContainerColor = MaterialTheme.colorScheme.primary,
+        selectedLabelColor = MaterialTheme.colorScheme.onPrimary
+    )
 
     LaunchedEffect(state.message) {
         state.message?.let {
@@ -76,12 +82,17 @@ fun HomeScreen(
                 .fillMaxSize()
                 .padding(padding)
         ) {
-            Text(
-                "Film Populer",
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp)
-            )
+            Column(Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp)) {
+                Text(
+                    if (state.userName.isBlank()) "Halo! 👋" else "Halo, ${state.userName}! 👋",
+                    style = MaterialTheme.typography.headlineSmall
+                )
+                Text(
+                    "Mau nonton apa hari ini?",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
 
             OutlinedTextField(
                 value = query,
@@ -93,6 +104,7 @@ fun HomeScreen(
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp),
                 placeholder = { Text("Cari judul film") },
+                shape = MaterialTheme.shapes.large,
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                 trailingIcon = if (query.isNotEmpty()) {
                     {
@@ -119,18 +131,25 @@ fun HomeScreen(
                     FilterChip(
                         selected = state.selectedGenreId == null,
                         onClick = { viewModel.onGenreSelected(null) },
-                        label = { Text("Semua") }
+                        label = { Text("Semua") },
+                        colors = chipColors
                     )
                 }
                 items(state.genres, key = { it.genreId }) { genre ->
                     FilterChip(
                         selected = state.selectedGenreId == genre.genreId,
                         onClick = { viewModel.onGenreSelected(genre.genreId) },
-                        label = { Text(genre.nama) }
+                        label = { Text(genre.nama) },
+                        colors = chipColors
                     )
                 }
             }
 
+            Text(
+                "Film populer",
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp)
+            )
             Box(Modifier.weight(1f)) {
                 when {
                     state.loading -> CenteredLoading()
@@ -145,7 +164,11 @@ fun HomeScreen(
                         modifier = Modifier.fillMaxSize()
                     ) {
                         items(state.movies, key = { it.movieId }) { movie ->
-                            MovieCard(movie = movie, onClick = { onMovieClick(movie.movieId) })
+                            MovieCard(
+                                movie = movie,
+                                onClick = { onMovieClick(movie.movieId) },
+                                modifier = Modifier.animateItem()
+                            )
                         }
                         if (state.canLoadMore) {
                             item(span = { GridItemSpan(maxLineSpan) }) {
