@@ -2,6 +2,7 @@ package com.example.cinescope.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.cinescope.data.local.TokenStore
 import com.example.cinescope.data.remote.ApiResult
 import com.example.cinescope.data.repository.MovieRepository
 import com.example.cinescope.model.Genre
@@ -27,13 +28,18 @@ data class HomeUiState(
     /** Pesan sesaat untuk Snackbar (mis. gagal memuat halaman berikutnya). */
     val message: String? = null,
     val page: Int = 1,
-    val total: Int = 0
+    val total: Int = 0,
+    /** Nama depan pengguna untuk sapaan di Beranda. */
+    val userName: String = ""
 ) {
     val canLoadMore: Boolean get() = movies.size < total
 }
 
 @OptIn(FlowPreview::class)
-class HomeViewModel(private val repository: MovieRepository) : ViewModel() {
+class HomeViewModel(
+    private val repository: MovieRepository,
+    tokenStore: TokenStore
+) : ViewModel() {
 
     private val _state = MutableStateFlow(HomeUiState())
     val state: StateFlow<HomeUiState> = _state.asStateFlow()
@@ -42,6 +48,12 @@ class HomeViewModel(private val repository: MovieRepository) : ViewModel() {
     private val genreInput = MutableStateFlow<Int?>(null)
 
     init {
+        viewModelScope.launch {
+            tokenStore.user.collect { user ->
+                val firstName = user?.nama?.trim()?.substringBefore(' ').orEmpty()
+                _state.update { it.copy(userName = firstName) }
+            }
+        }
         loadGenres()
         viewModelScope.launch {
             // Pencarian ditunda 400 ms setelah berhenti mengetik; filter genre langsung diproses.
