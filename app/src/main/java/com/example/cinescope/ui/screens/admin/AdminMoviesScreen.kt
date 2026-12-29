@@ -25,6 +25,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FloatingActionButton
@@ -143,7 +144,12 @@ private fun MovieListContent(
             AdminTopBar(
                 title = "Kelola Film",
                 onBack = onBack,
-                actions = { TextButton(onClick = onOpenTmdbImport) { Text("Impor TMDB") } }
+                actions = {
+                    TextButton(
+                        onClick = onOpenTmdbImport,
+                        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onPrimaryContainer)
+                    ) { Text("Impor TMDB") }
+                }
             )
         },
         floatingActionButton = {
